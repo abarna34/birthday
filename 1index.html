@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Special ✨</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            /* Fix: Remote the D:/ path */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url("images/7.png"); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ff758c;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px #ff758c;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px #ff758c; }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px #ff758c; }
+            100% { transform: scale(1); box-shadow: 0 0 20px #ff758c; }
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-align: center;
+        }
+
+        .btn {
+            background: #ff758c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        #birthday-content { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="hbdSong">
+        <source src="6.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="glass-card" id="login-card">
+        <h2 style="letter-spacing: 2px;">SECRET ACCESS</h2>
+        <input type="password" id="passInput" placeholder="enter password">
+        <button class="btn" onclick="unlock()">UNLOCK SURPRISE 🎁</button>
+    </div>
+
+    <div class="glass-card" id="birthday-content">
+        <img src="images/9.png" class="profile-img" alt="Birthday Star">
+        <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Happy Birthday dii uyiree! 🎉</h2>
+        <p>Inniku unn birthday! life long Enjoy pannu! happy ya iru , edhukum feel pannadha , god bless you 🎂</p>
+    </div>
+
+    <script>
+        function unlock() {
+            const p = document.getElementById('passInput').value;
+            if(p === "2101") {
+                document.getElementById('login-card').style.display = 'none';
+                document.getElementById('birthday-content').style.display = 'block';
+                document.getElementById('hbdSong').play();
+            } else {
+                alert("Wrong Password! 🤫");
+            }
+        }
+    </script>
+</body>
+</html>
